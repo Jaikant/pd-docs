@@ -3,7 +3,7 @@ title: Render UI in the Conversation
 description: Interactive UI inside the web widget.
 ---
 
-# Render Tool UI in the Conversation
+# Render UI in the Conversation
 
 `agentUi` lets your website mount custom UI inside the agent UI.
 
