@@ -9,11 +9,11 @@ An MCP server exposes your tools to external agents through a single endpoint. Y
 ## Create your server
 
 1. [Sign in to Predictable Dialogs](https://predictabledialogs.com/sign-in).
-2. On the dashboard, click **Create MCP server**. You can also choose it from the **Create** menu.
+2. On the dashboard, click **Create MCP server**.
 3. Enter a server name (optional).
 4. Click **Create**.
 
-Your server opens on the **Tools** page. Predictable Dialogs generates its endpoint automatically. Use the copy icon beside the endpoint to copy the complete URL.
+Predictable Dialogs generates its endpoint automatically and enables OAuth access. By default, only members of the server's organization can connect. On a personal workspace, you are the only member. See [MCP server access](/docs/mcp-servers/access) to learn about other access modes and sign-in profiles.
 
 ## Edit the endpoint after creation
 
@@ -29,6 +29,6 @@ Copy the updated URL and update any connected MCP clients to use it.
 
 ## Next steps
 
-MCP servers use **Public** access by default. Open **Access** in the server sidebar to require an access token. See [MCP server access](/docs/mcp-servers/access) for token creation and client setup.
+Open **Access** in the server sidebar to change who can connect or how they sign in. See [MCP server access](/docs/mcp-servers/access) for OAuth options including adding your own auth server, Public access, and access tokens.
 
 Follow [Configuration and tools](/docs/mcp-servers/configuration) to add tools and connect the endpoint to an external agent. Once a client calls a tool, inspect the result in [Activity](/docs/mcp-servers/activity).

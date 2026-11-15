@@ -47,3 +47,15 @@ When setting up a new vector store:
 ![Vector Store Creation](/img/api-keys/vs-key.webp)
 
 These functionalities provide enhanced control, allowing you to securely and efficiently manage the API keys essential to your workflows.
+
+## OAuth profiles
+
+This page also lists OAuth profiles for your organization. Oauth profiles can be attached to your MCP servers and tools for authentication and authorization.
+
+A built-in Predictable Dialogs profile is created automatically when an MCP server is created. Which is used to authenticate users accessing the mcp server. 
+
+Custom oauth profiles can be used to authenticate and authorize users with your own backend or identity provider.
+
+The oauth profile table shows which MCP server uses which profile for sign-in and which tools use it for authorization. You can edit custom profiles and delete profiles that are no longer in use. The built-in Predictable Dialogs profile cannot be edited.
+
+To create or link a custom profile, open the MCP server's **Access** page and choose **Advanced OAuth**. See [MCP server access](/docs/mcp-servers/access) for details.
