@@ -2,8 +2,7 @@
 title: 'Add WhatsApp'
 ---
 
-# Add WhatsApp to Predictable Dialogs
-**Estimated Time: 3 minutes if you have a WA business account details ready**
+# Connect your Agent to WhatsApp
 
 ## Access Your Agent
 - Sign in to [Predictable Dialogs](https://predictabledialogs.com/sign-in).

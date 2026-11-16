@@ -5,8 +5,9 @@ description: Interactive UI inside the web widget.
 
 # Render UI in the Conversation
 
-`agentUi` lets your website mount custom UI inside the agent UI.
+You can add custom UI with your html/components inside the agent conversation.
 
+### How it works
 When the LLM runs a tool, the tool’s output is sent to the widget code. You can use that output to render any UI you want.
 This is different from the [Request user input tool](/docs/tools/request-user-input), which collects input from the user and sends it to the LLM. We use the same rendering mechanism for both cases.
 

@@ -5,7 +5,10 @@ description: 'Embed agent widgets on your website with customizable interfaces a
 
 # Web Channel
 
-The Web channel allows you to embed agent widgets directly into your website, providing interactive AI assistance to your visitors. Choose from three different widget types and customize them to match your brand.
+The Web channel allows you to add a chat ui into your website / app. 
+You can configure generative UI in the chat conversation using the [tools](/docs/channels/web/ui-renderers) and your components. You can use the chat ui to automate your app.
+
+Choose from three different widget types and customize them to match your brand.
 
 ## Widget Types
 
