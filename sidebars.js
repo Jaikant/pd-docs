@@ -260,6 +260,11 @@ const sidebars = {
         },
         {
           "type": "doc",
+          "id": "api-reference/skills",
+          "label": "Skills"
+        },
+        {
+          "type": "doc",
           "id": "api-reference/agent-theme",
           "label": "Agent Theme"
         },

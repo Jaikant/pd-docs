@@ -5,6 +5,8 @@ hide_table_of_contents: false
 
 Use these endpoints to create AI resources and attach them to agents.
 
+To add task-specific instructions to an agent, see [Skills](./skills).
+
 AI resources define the model and instructions an agent uses. A common workflow is:
 
 1. Create an AI resource with `POST /v1/ai`.
