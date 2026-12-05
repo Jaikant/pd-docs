@@ -59,3 +59,5 @@ Returns `201 Created` with the new Skill and its generated name.
 | `404` | The agent could not be found in the token's organization. |
 | `409` | The agent already has an enabled required Skill. The existing Skill is preserved. |
 | `429` | The request exceeded the rate limit. |
+
+Once you have a Skill ID, you can [add a tool to the Skill](./tools#add-a-tool-to-a-skill).

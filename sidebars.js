@@ -264,6 +264,19 @@ const sidebars = {
           "label": "Skills"
         },
         {
+          "type": "category",
+          "label": "Tools",
+          "link": {
+            "type": "doc",
+            "id": "api-reference/tools"
+          },
+          "items": [
+            "api-reference/tools/knowledge",
+            "api-reference/tools/api-action",
+            "api-reference/tools/website-ui"
+          ]
+        },
+        {
           "type": "doc",
           "id": "api-reference/agent-theme",
           "label": "Agent Theme"

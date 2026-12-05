@@ -1,0 +1,11 @@
+Tool creation returns `201 Created` with `data.id`, `data.agentId`, `data.skillId`, `data.type`, `data.label`, and `data.toolName`. Knowledge tools also return `data.vectorStoreIds`.
+
+| Status | Meaning |
+| --- | --- |
+| `400` | Invalid input, an unavailable vector store or connection, or the Skill has reached its tool limit. |
+| `401` | The PD access token or delegated OAuth token is missing or invalid. |
+| `403` | The delegated OAuth token lacks `pd:write`. |
+| `404` | The Skill is unavailable on the specified agent in the token's organization. |
+| `409` | For Knowledge uploads, a request with the same idempotency key is still processing. |
+| `413` | For Knowledge uploads, a file exceeds 20 MiB. |
+| `429` | The request exceeded the rate limit. |

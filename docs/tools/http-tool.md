@@ -96,11 +96,53 @@ You can create the schema in three ways:
 
 You can also copy the current schema from the schema editor.
 
-Supported field types include text, number, integer, true/false, object, list, and choice. After importing from example JSON, review the generated fields and mark required fields or choices yourself.
+The editor supports **Text**, **Number**, **Integer**, **True/False**, **Object**, **List**, and **Choice**. After importing from example JSON, review the generated fields and mark any required fields or configure choices.
 
 Path and query inputs must be top-level primitive fields. If your endpoint contains `{orderId}`, the schema needs a top-level input named `orderId`. If your endpoint contains `?status={status}`, the schema needs a top-level input named `status`.
 
 Any top-level input marked as **Path** or **Query** is used in the URL. Inputs not used as path or query values are sent as request data.
+
+### Objects and lists
+
+Use **Object** to group named fields. For example, add a `shippingAddress` input of type **Object**, then use **Add child field** to define `city` and `postalCode` as **Text**.
+
+Use **List** for an array. To send `"tags": ["urgent", "billing"]`, name the input `tags`, choose **List**, and set the **Item** type to **Text**. The item type applies to every entry. Choose **Object** as the item type for a list of objects.
+
+### Allow extra fields
+
+If your API accepts an object whose keys vary from one call to the next, edit the **Object** input and check **Allow extra fields**. This also works for nested objects and for list items of type **Object**.
+
+For example, add a `metadata` input of type **Object** and enable **Allow extra fields**. The assistant can then send a request body like this:
+
+```json
+{
+  "metadata": {
+    "orderId": "12345",
+    "urgent": true,
+    "tags": ["billing"]
+  }
+}
+```
+
+Extra fields can have any JSON value. Child fields you define still follow their own types and required settings. The checkbox is off by default, so an Object with no child fields accepts only `{}` when supplied.
+
+In JSON Schema, the checkbox corresponds to `"additionalProperties": true` on the specific object that accepts extra keys. Set it inside the schema for `metadata` to allow extra keys inside `metadata`:
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Additional details for this order.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+The schema editor supports boolean values for `additionalProperties`. Omitted values are saved as `false`. The editor does not support supplying a schema to constrain the values of extra fields.
 
 ## Testing
 
