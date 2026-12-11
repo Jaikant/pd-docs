@@ -9,7 +9,7 @@ hide_table_of_contents: false
 POST /v1/agents/{agentId}/skills/{skillId}/tools
 ```
 
-Use the agent ID and the Skill ID returned when you [create a Skill](./skills#create-a-skill). Both must belong to the organization associated with your PD access token. Delegated OAuth tokens need `pd:write`.
+Use the agent ID and the Skill ID returned when you [create a Skill](./skills#create-a-skill). Delegated OAuth tokens need `pd:write`.
 
 Choose the tool that fits what the agent needs to do.
 

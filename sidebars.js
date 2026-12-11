@@ -264,6 +264,11 @@ const sidebars = {
           "label": "Skills"
         },
         {
+          "type": "doc",
+          "id": "api-reference/file-uploads",
+          "label": "File uploads"
+        },
+        {
           "type": "category",
           "label": "Tools",
           "link": {
