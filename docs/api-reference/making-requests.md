@@ -17,11 +17,15 @@ This request returns your agents and identifiers.
 
 ```json
 {
+  "page": 1,
+  "limit": 100,
+  "hasMore": false,
   "data": [
     {
       "id": "cmabc123agent",
       "webId": "cluut0qmh0306ltbnrmpktciw",
       "name": "My Website Chatbot",
+      "skillIds": ["cmp0ws9yx000iwqpfq37mts20"],
       "createdAt": "2026-05-02T10:00:00.000Z",
       "updatedAt": "2026-05-02T10:00:00.000Z",
       "isPublic": false,
@@ -34,5 +38,6 @@ This request returns your agents and identifiers.
 Use:
 
 - `id` for `/v1/agents` lifecycle endpoints.
+- `skillIds` for the IDs of attached skills, including disabled skills.
 
 The `webId` is the identifier used to open an agent on the webapp.

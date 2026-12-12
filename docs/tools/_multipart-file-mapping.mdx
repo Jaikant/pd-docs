@@ -1,4 +1,4 @@
-1. Under **Inputs**, add a **Text** input for the file’s download URL, such as `sourceUrl`. The URL must be downloadable over HTTPS. To send multiple files, use a **List** with **Text** items.
+1. Under **Inputs**, add a **Text** input for the file’s download URL. Choose any valid input name, such as `sourceUrl` or `fileUrl`. The URL must be downloadable over HTTPS. To send multiple files, use a **List** with **Text** items.
 2. Under **Request mapping**, set **Request body format** to **Multipart form** and click **Add form field**. Multipart forms are available for `POST`, `PUT`, and `PATCH` requests.
 3. In **Tool input**, select the input you created, such as `sourceUrl`. In **API form field**, enter the name the destination API expects. For a Knowledge upload, enter `files`. Under **Send as**, choose **File from URL** to attach the file from that link.
 4. Add mappings for any other form fields the API expects. Use **Text** under **Send as** for strings, numbers, and booleans.

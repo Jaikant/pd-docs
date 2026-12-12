@@ -19,25 +19,31 @@ All endpoints require:
 GET https://app.predictabledialogs.com/v1/agents
 ```
 
-Returns all agents available for your access token context.
+Returns a page of agents available to your access token, including their `id` and `skillIds`. The `skillIds` array includes skills attached to the agent. Agents without attached skills return an empty array.
+
+Use the optional `name` query parameter to search by agent name. The search matches any part of the name regardless of capitalization and trims surrounding whitespace. For example, `name=website` matches “My Website Chatbot”. Each matching agent appears once. If there are no matches, the response returns `200 OK` with an empty `data` array. Omit `name` to list all agents. A blank or repeated `name` returns `400 Bad Request`.
 
 ### Example Request
 
 ```bash
-curl https://app.predictabledialogs.com/v1/agents \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $PD_ACCESS_TOKEN"
+curl --get https://app.predictabledialogs.com/v1/agents \
+  -H "Authorization: Bearer $PD_ACCESS_TOKEN" \
+  --data-urlencode "name=website"
 ```
 
 ### Returns
 
 ```json
 {
+  "page": 1,
+  "limit": 100,
+  "hasMore": false,
   "data": [
     {
       "id": "cmabc123agent",
       "webId": "cluut0qmh0306ltbnrmpktciw",
       "name": "My Website Chatbot",
+      "skillIds": ["cmp0ws9yx000iwqpfq37mts20"],
       "createdAt": "2026-05-02T10:00:00.000Z",
       "updatedAt": "2026-05-02T10:00:00.000Z",
       "isPublic": false,

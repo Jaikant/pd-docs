@@ -52,7 +52,7 @@ An API Action calls an HTTP or HTTPS endpoint when the agent uses the tool. Send
 
 MCP clients pass tool inputs as JSON arguments. The API Action uses those values to build the HTTP request it sends to the configured endpoint. The **Request mapping** step controls the body of that outgoing request.
 
-When creating an API Action in the editor, follow **Action → Request → Inputs → Request mapping (optional)**. Define the values the caller supplies under **Inputs**. In **Request mapping**, keep the default **JSON** and select **Save**, or choose **Multipart form** if the endpoint expects form fields. For a saved action, open **Request mapping** from the manage view.
+When creating an API Action in the editor, follow **Action → Request → Inputs → Request mapping**. Define the values the caller supplies under **Inputs**. In **Request mapping**, keep the default **JSON** and select **Save**, or choose **Multipart form** if the endpoint expects form fields. For a saved action, open **Request mapping** from the manage view.
 
 Add a field to `inputSchema.properties` for every value the agent supplies, whether the action uses it in the URL path, the query string, or the request body. Give each field a `type` and a `description` that tells the agent what value to provide. Path and query inputs must be top-level primitive fields.
 

@@ -8,26 +8,23 @@ Direct file uploads through MCP are still under discussion. See [Exploring File 
 
 To send a local file through a Predictable Dialogs MCP tool, upload it first using the process below, then pass the returned `sourceUrl` in the tool’s JSON inputs.
 
+## Step 1. Prepare the upload
+
 ```http
 POST /v1/uploads/prepare
 ```
 
 Send a Predictable Dialogs bearer token and a JSON body with a required `filename` and optional `contentType`. Omitting `contentType` uses `application/octet-stream`.
 
-The response includes `url` and `fields` for an S3 multipart POST, and a signed download `sourceUrl`. Both URLs expire after 10 minutes. Use every returned field as provided and append the local file last. The file must be between one byte and 20 MiB.
+The response includes the S3 upload `url`, the signed form `fields` for that upload, and the signed download `sourceUrl` you’ll pass to the MCP tool in step 3. Both URLs expire after 10 minutes.
 
-Send the returned `Content-Type` as a form field in the S3 upload. The upload policy signs the exact `contentType` you declared in prepare, or the default if you omitted it. S3 rejects the upload if that field is missing or has a different value.
+### JavaScript
 
-## JavaScript
-
-Run this example as an `.mjs` file with Node.js 22 or later. It prepares the upload, sends the file to S3, and prints the download URL.
+Use Node.js 22 or later. Put this snippet and the JavaScript snippet from step 2 in the same `.mjs` file.
 
 ```js
-import { openAsBlob } from 'node:fs';
-
 const filename = 'returns-policy.txt';
 const contentType = 'text/plain';
-const file = await openAsBlob(filename, { type: contentType });
 
 const prepare = await fetch('https://app.predictabledialogs.com/v1/uploads/prepare', {
   method: 'POST',
@@ -39,21 +36,9 @@ const prepare = await fetch('https://app.predictabledialogs.com/v1/uploads/prepa
 });
 if (!prepare.ok) throw new Error(`Prepare failed (${prepare.status})`);
 const { url, fields, sourceUrl } = await prepare.json();
-
-const form = new FormData();
-for (const [name, value] of Object.entries(fields)) {
-  form.append(name, value);
-}
-form.append('file', file, filename);
-
-const upload = await fetch(url, { method: 'POST', body: form });
-if (!upload.ok) throw new Error(`S3 upload failed (${upload.status})`);
-console.log(sourceUrl);
 ```
 
-## Shell
-
-### Prepare the upload
+### Shell
 
 Call `POST /v1/uploads/prepare` with curl and save the response to `prepare.json`.
 
@@ -65,7 +50,32 @@ curl --fail-with-body -X POST "https://app.predictabledialogs.com/v1/uploads/pre
   --output prepare.json
 ```
 
-### Upload the file to S3
+## Step 2. Upload the file to S3
+
+Send a new multipart POST to the `url` returned in step 1. Add each entry in `fields` to the form using its original name and value, then add the local file as the last form field, named `file`. The file must be between one byte and 20 MiB.
+
+Include the returned `Content-Type` form field exactly as provided. The upload policy signs the `contentType` you declared in step 1, or the default if you omitted it. S3 rejects the upload if the field is missing or changed.
+
+### JavaScript
+
+Append this snippet to the `.mjs` file from step 1. It uploads the file and prints the `sourceUrl` after S3 accepts it.
+
+```js
+import { openAsBlob } from 'node:fs';
+
+const file = await openAsBlob(filename, { type: contentType });
+const form = new FormData();
+for (const [name, value] of Object.entries(fields)) {
+  form.append(name, value);
+}
+form.append('file', file, filename);
+
+const upload = await fetch(url, { method: 'POST', body: form });
+if (!upload.ok) throw new Error(`S3 upload failed (${upload.status})`);
+console.log(sourceUrl);
+```
+
+### Shell
 
 Use Bash, curl, and jq to send the signed fields from `prepare.json` along with the local file.
 
@@ -81,10 +91,10 @@ curl --fail-with-body "$(jq -r '.url' prepare.json)" \
   jq -r '.sourceUrl' prepare.json
 ```
 
-## Configure the MCP tool to send the file
+## Step 3. Use the MCP tool to send the file {#configure-the-mcp-tool-to-send-the-file}
 
-Set up your [API Action](./tools/api-action#send-a-multipart-form) in the MCP server’s tool editor.
+After S3 accepts the upload in step 2, call the MCP tool with the `sourceUrl` returned by `POST /v1/uploads/prepare` in step 1. Pass that URL as the value of the input you configured. For example, if you named the input `fileUrl`, pass the returned URL in `fileUrl`. If you haven’t configured the tool yet, set up an [API Action](./tools/api-action#send-a-multipart-form) in the MCP server’s tool editor.
 
 <MultipartFileMapping />
 
-After S3 accepts the upload, call the MCP tool with the returned `sourceUrl` as the value of the input you selected. Predictable Dialogs deletes the staged object after a successful action. S3 expires abandoned objects.
+Predictable Dialogs deletes the staged object after a successful action. S3 expires abandoned objects.
