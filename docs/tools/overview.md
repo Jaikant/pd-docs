@@ -11,6 +11,8 @@ Tools are capabilities shared by agent skills and MCP servers. They let agents s
 
 You add tools from **Knowledge and actions** in the agent builder or the MCP server's **Tools** tab. Each tool has a name, a short description that helps the assistant know when to use it, and the configuration needed to run it.
 
+You can also create, update, and delete Knowledge, API Action, and Website UI tools on a skill through the [Tools API](/docs/api-reference/tools).
+
 ## Available Tool Types
 
 ### Knowledge Base & RAG

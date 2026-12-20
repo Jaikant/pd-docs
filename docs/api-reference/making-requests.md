@@ -17,8 +17,8 @@ This request returns your agents and identifiers.
 
 ```json
 {
-  "page": 1,
-  "limit": 100,
+  "skip": 0,
+  "take": 30,
   "hasMore": false,
   "data": [
     {

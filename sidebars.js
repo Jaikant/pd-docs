@@ -230,7 +230,7 @@ const sidebars = {
       "label": "API Reference (Beta)",
       "link": {
         "type": "generated-index",
-        "description": "Management API for agents"
+        "description": "Management API for agents and MCP servers"
       },
       "items": [
         {
@@ -262,6 +262,16 @@ const sidebars = {
           "type": "doc",
           "id": "api-reference/skills",
           "label": "Skills"
+        },
+        {
+          "type": "doc",
+          "id": "api-reference/mcp-servers",
+          "label": "MCP servers"
+        },
+        {
+          "type": "doc",
+          "id": "api-reference/oauth-profiles",
+          "label": "OAuth profiles"
         },
         {
           "type": "doc",

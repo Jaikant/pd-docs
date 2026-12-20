@@ -5,9 +5,9 @@ hide_table_of_contents: false
 
 Use these endpoints to create AI resources and attach them to agents.
 
-To add task-specific instructions to an agent, see [Skills](./skills).
+[Create Agent](./agents#create-agent) automatically creates and attaches an AI resource using platform defaults. Its `instructions` field holds the chatbot’s personality, exposed as `agentInstructions` on the agent. The primary [skill](./skills) holds the chatbot’s behaviour in `skillInstructions`.
 
-AI resources define the model and instructions an agent uses. A common workflow is:
+To replace the default AI resource, for example to use your own OpenAI key and model, follow these steps.
 
 1. Create an AI resource with `POST /v1/ai`.
 2. Attach it to an agent with `PUT /v1/agents/{agentId}/ai`.
